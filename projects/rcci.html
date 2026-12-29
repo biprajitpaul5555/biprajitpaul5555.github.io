@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CFD Analysis of Split-Injection in RCCI Engines — Biprajit Paul</title>
+  <meta name="description" content="Case study: 3D CFD of a Caterpillar 3401E gasoline–diesel RCCI engine in ANSYS Forte with 179-species CHEMKIN chemistry. Validated baseline (0.76% IMEP deviation); split-injection parametric study ongoing.">
+  <meta name="author" content="Biprajit Paul">
+  <meta property="og:title" content="CFD Analysis of Split-Injection in RCCI Engines — Biprajit Paul">
+  <meta property="og:description" content="Validated RCCI engine combustion CFD in ANSYS Forte; split-injection parametric study ongoing.">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="../assets/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FAF9F6">
+  <script>(function(){try{var t=localStorage.getItem("bp-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="../index.html" aria-label="Biprajit Paul — home"><span class="brand-mark" aria-hidden="true">BP</span><span class="brand-name">Biprajit Paul<small>Thermal &amp; CFD Engineering</small></span></a>
+      <ul class="nav-links">
+        <li><a href="../index.html#home">Home</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects" class="is-active">Projects</a></li>
+        <li><a href="../index.html#experience">Experience</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#education">Education</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Colour theme: auto" title="Toggle colour theme">
+        <svg class="t-ico t-auto" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <svg class="t-ico t-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="t-ico t-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="btn btn-accent btn-sm nav-cta" href="../assets/documents/resume.pdf" download target="_blank"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Resume</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-panel" id="mobile-menu" aria-label="Mobile navigation">
+    <ul>
+      <li><a href="../index.html#home">Home</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#education">Education</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-accent" href="../assets/documents/resume.pdf" download target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download Resume</a>
+  </nav>
+  <main id="main">
+    <div class="measure">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html#projects"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All projects</a><span style="color:var(--muted);"> / RCCI Engine CFD</span></nav>
+      <header class="project-hero">
+        <div class="badges"><span class="badge badge-ongoing"><span class="dot"></span>Ongoing &mdash; M.Tech Project</span><span class="badge badge-coursework"><span class="dot"></span>Baseline validated</span></div>
+        <h1>CFD Analysis of Split-Injection in RCCI Engines</h1>
+        <p class="lede">Three-dimensional combustion modelling of a heavy-duty gasoline&ndash;diesel RCCI engine, investigating how secondary diesel injection timing and pulse mass split jointly govern combustion phasing and severity &mdash; at constant total fuel energy.</p>
+        <div class="meta-grid">
+          <div class="meta-item"><div class="k">Period</div><div class="v">January 2026 &mdash; Present</div></div>
+          <div class="meta-item"><div class="k">Status</div><div class="v">Baseline validated; parametric study ongoing</div></div>
+          <div class="meta-item"><div class="k">Tools</div><div class="v">ANSYS Forte 2024 R1 &middot; EnSight &middot; CHEMKIN</div></div>
+          <div class="meta-item"><div class="k">Domain</div><div class="v">IC engine combustion &middot; 3D-CFD</div></div>
+        </div>
+      </header>
+      <article class="project-content">
+        <h2><span class="no">01</span> Overview</h2>
+        <p>Reactivity Controlled Compression Ignition (RCCI) uses two fuels of different auto-ignition quality — here port-premixed <strong>gasoline</strong> and directly injected <strong>diesel</strong> — to stage combustion through a deliberate in-cylinder reactivity gradient. At high load, the strategy lives or dies by the diesel injection schedule: inject too early and the charge over-homogenises; inject too late and local rich pockets drive soot and harsh pressure rise.</p>
+        <p>This ongoing M.Tech project investigates the <strong>coupled effect of secondary diesel injection timing (SOI&#8322;) and the diesel mass split ratio between two injection pulses</strong>, at strictly constant total fuel energy, in a heavy-duty Caterpillar 3401E single-cylinder research engine. The work is performed in <strong>ANSYS Forte 2024 R1</strong> with detailed CHEMKIN chemistry, and combustion fields are post-processed in <strong>ANSYS EnSight</strong>.</p>
+        <p><strong>Current status:</strong> the baseline operating point is fully simulated and validated against published experimental benchmark data. The nine-case split-injection parametric matrix is defined and locked; the remaining eight cases are scheduled for the final semester. No results are claimed for the unfinished cases.</p>
+        <h2><span class="no">02</span> The engineering problem</h2>
+        <p>At roughly <strong>11 bar IMEP with 45.5% cooled EGR at 1300 rpm</strong>, the acceptable window between efficient phasing and combustion knock is narrow. Practical calibration therefore needs to respect two complementary severity limits simultaneously:</p>
+        <ul>
+          <li><strong>Peak pressure rise rate (PPRR)</strong> — a structural-load indicator, limited to 10 bar/&deg;CA.</li>
+          <li><strong>Ringing intensity (RI)</strong> — an acoustic pressure-wave indicator, limited to 5 MW/m&sup2;.</li>
+        </ul>
+        <p>Prior studies mostly varied secondary injection timing or pulse mass split one at a time, or studied the interaction on lighter engines and alternative fuels. A focused, full-factorial mapping of the SOI&#8322; &times; split-ratio interaction on this heavy-duty gasoline&ndash;diesel benchmark — at constant fuel energy and under both knock constraints — is the gap this project addresses.</p>
+        <h2><span class="no">03</span> Model &amp; methodology</h2>
+        <p>A closed-cycle <strong>60&deg; periodic sector</strong> model exploits the six-hole injector symmetry, resolving the re-entrant piston bowl, squish clearance and top-land crevice on a body-fitted moving mesh.</p>
+        <div class="spec-table-wrap"><table class="spec-table">
+          <thead><tr><th>Item</th><th>Configuration</th></tr></thead>
+          <tbody>
+            <tr><td>Engine</td><td>Caterpillar 3401E SCOTE, 2.44 L single cylinder, 137.2 mm bore &times; 165.1 mm stroke</td></tr>
+            <tr><td>Operating point</td><td class="num">1300 rpm &middot; ~11 bar IMEP &middot; 45.5% cooled EGR &middot; 82% gasoline / 18% diesel (mass)</td></tr>
+            <tr><td>Domain</td><td>60&deg; periodic sector, closed cycle &minus;95&deg; to +130&deg; ATDC</td></tr>
+            <tr><td>Chemistry</td><td>179-species, 1,381-reaction CHEMKIN mechanism with Dynamic Cell Clustering</td></tr>
+            <tr><td>Fuel surrogates</td><td>Gasoline &rarr; iso-octane (premixed vapour); diesel &rarr; n-heptane chemistry with n-tetradecane liquid properties</td></tr>
+            <tr><td>Turbulence / spray</td><td>RNG k&ndash;&epsilon;; KH&ndash;RT breakup with Gas-Jet near-nozzle coupling; discrete-droplet evaporation</td></tr>
+            <tr><td>Mesh</td><td class="num">Body-fitted Sector Mesh Generator (Topology 1): 11,520 cells at start, 6,720 through TDC combustion</td></tr>
+            <tr><td>Baseline injection</td><td class="num">SOI&#8321; = &minus;67&deg; ATDC, SOI&#8322; = &minus;33&deg; ATDC, 65:35 mass split, 800 bar rail</td></tr>
+            <tr><td>Fuel energy</td><td class="num">5.682 kJ/cycle, held constant across every planned case</td></tr>
+            <tr><td>Runtime</td><td class="num">&asymp;1 h 22 min per closed-cycle case on 8 MPI processes</td></tr>
+          </tbody>
+        </table></div>
+        <ol class="steps">
+          <li><div><span class="st-title">Geometry &amp; moving mesh</span><span class="st-body">41-point piston-bowl profile, 1.57 mm squish gap and 1.0 &times; 15.0 mm ring crevice built in Forte&rsquo;s Sector Mesh Generator with dynamic layer add/remove.</span></div></li>
+          <li><div><span class="st-title">Physics &amp; chemistry setup</span><span class="st-body">RANS turbulence, Lagrangian spray, evaporation and finite-rate chemistry coupled; wall temperatures and initial trapped state matched to the benchmark convention.</span></div></li>
+          <li><div><span class="st-title">Baseline execution &amp; validation</span><span class="st-body">Closed-cycle run at the 82% gasoline point; pressure, heat-release and indicated performance compared against the published experimental dataset.</span></div></li>
+          <li><div><span class="st-title">Spatial diagnostics</span><span class="st-body">EnSight cut-plane fields of temperature, equivalence ratio, CH&#8322;O and OH extracted at five crank angles on fixed colour scales.</span></div></li>
+          <li><div><span class="st-title">Parametric design lock</span><span class="st-body">3 &times; 3 full-factorial matrix (SOI&#8322; &times; split ratio) with pulse durations scaled to keep injection rate and total fuel energy constant.</span></div></li>
+        </ol>
+        <h2><span class="no">04</span> Baseline validation</h2>
+        <p>Validation targets the <strong>82% gasoline / 18% diesel</strong> high-load point published by Puduppakkam et al. (2011), whose experiments were performed on the Caterpillar 3401E at 1300 rpm. The model reproduces the compression trace, the two-stage heat release and the indicated load without arbitrary kinetic tuning:</p>
+        <div class="result-cards">
+          <div class="result-card good"><div class="v">10.92 <small>bar</small></div><div class="k">Gross IMEP</div><div class="s">Benchmark 11.00 bar &middot; &minus;0.76% deviation</div></div>
+          <div class="result-card good"><div class="v">112.86 <small>bar</small></div><div class="k">Peak cylinder pressure</div><div class="s">Benchmark &asymp;118 bar &middot; &minus;4.35% deviation</div></div>
+          <div class="result-card good"><div class="v">2.17<small>%</small></div><div class="k">Pressure-trace MAPE</div><div class="s">7 checkpoints, &minus;30&deg; to +30&deg; ATDC &middot; RMSE 2.56 bar</div></div>
+        </div>
+        <figure class="figure"><div class="frame"><img src="../assets/images/rcci-pressure-validation.png" alt="Predicted in-cylinder pressure and apparent heat release rate compared with the published 82 percent gasoline benchmark" loading="lazy" data-fallback></div><figcaption><b>Validation.</b> Predicted pressure and apparent heat-release rate (ANSYS Forte) against the published experimental 82% gasoline / 18% diesel benchmark of Puduppakkam et al. (2011) at 1300 rpm and ~11 bar IMEP.</figcaption></figure>
+        <p>Combustion phasing is captured closely: predicted CA50 of +8.54&deg; ATDC against &asymp;+10&deg; in the experiment, with the low-temperature (cool-flame) and main high-temperature heat-release stages clearly resolved. Remaining sub-5% deviations are consistent with the single-component surrogate simplification and the uniform closed-cycle initialisation, and are discussed transparently in the project report.</p>
+        <h2><span class="no">05</span> Combustion severity screening</h2>
+        <div class="result-cards">
+          <div class="result-card good"><div class="v">5.26 <small>bar/&deg;CA</small></div><div class="k">Peak pressure rise rate</div><div class="s">Limit 10 bar/&deg;CA &middot; ~47% margin</div></div>
+          <div class="result-card good"><div class="v">1.10 <small>MW/m&sup2;</small></div><div class="k">Ringing intensity</div><div class="s">Limit 5 MW/m&sup2; &middot; ~78% margin</div></div>
+          <div class="result-card"><div class="v">14.51 <small>&deg;CA</small></div><div class="k">CA10&ndash;CA90 burn duration</div><div class="s">Staged, progressive heat release</div></div>
+        </div>
+        <p>Both pressure-derived indicators sit comfortably inside the knock-safe window, confirming that the two-pulse diesel strategy staggers auto-ignition rather than triggering abrupt volumetric combustion. These are simulation-based screening metrics that will be applied identically to every parametric case.</p>
+        <h2><span class="no">06</span> Spatial combustion diagnostics</h2>
+        <p>EnSight cut-planes on the sector bisector reveal <em>where</em> combustion develops: the secondary diesel pulse builds a slightly rich-of-background (but still lean, &Phi; &asymp; 0.85&ndash;0.98) pocket in the central bowl; formaldehyde (CH&#8322;O) accumulates there during cool-flame preparation before TDC; after TDC the CH&#8322;O pool is consumed as an OH radical front sweeps outward across the bowl lip into the leaner squish region. This sequential staging is the physical mechanism behind the moderated pressure rise rate.</p>
+        <div class="gallery">
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: In-cylinder temperature contours at five crank angles"><img src="../assets/images/rcci-temperature-contour.png" alt="In-cylinder temperature contours at five crank angles" loading="lazy" data-fallback></button><figcaption><b>Temperature.</b> 600&ndash;2200 K fixed scale at &minus;10&deg;, &minus;5&deg;, 0&deg;, +5&deg;, +10&deg; ATDC &mdash; ignition starts in the bowl core, not volumetrically.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Formaldehyde mass-fraction contours"><img src="../assets/images/rcci-ch2o-contour.png" alt="Formaldehyde mass-fraction contours showing cool-flame preparation and consumption" loading="lazy" data-fallback></button><figcaption><b>CH&#8322;O.</b> Cool-flame formaldehyde builds before TDC, then hollows out as high-temperature ignition consumes it.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Hydroxyl radical mass-fraction contours"><img src="../assets/images/rcci-oh-contour.png" alt="Hydroxyl radical mass-fraction contours marking high-temperature reaction zones" loading="lazy" data-fallback></button><figcaption><b>OH.</b> The high-temperature front fills exactly the region vacated by CH&#8322;O and propagates outward; cool crevice zones stay OH-free.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Local equivalence-ratio contours"><img src="../assets/images/rcci-equivalence-ratio-contour.png" alt="Local equivalence-ratio contours showing the diesel-enriched bowl pocket" loading="lazy" data-fallback></button><figcaption><b>Equivalence ratio.</b> A smooth, entirely lean gradient (&Phi; &asymp; 0.71 background to &asymp;0.98 bowl core) — no soot-prone rich pockets.</figcaption></figure>
+        </div>
+        <h2><span class="no">07</span> Parametric matrix (in progress)</h2>
+        <p>The locked 3 &times; 3 full-factorial matrix crosses three secondary timings with three mass splits. Total diesel mass, gasoline mass, primary timing and every solver setting remain frozen; pulse durations scale with pulse mass so injection velocity stays physically consistent.</p>
+        <div class="spec-table-wrap"><table class="spec-table">
+          <thead><tr><th>Case</th><th>SOI&#8322; (&deg;ATDC)</th><th>Split (1st:2nd)</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td class="num">&minus;38.0</td><td class="num">50:50</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+            <tr><td>2</td><td class="num">&minus;38.0</td><td class="num">65:35</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+            <tr><td>3</td><td class="num">&minus;38.0</td><td class="num">80:20</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+            <tr><td>4</td><td class="num">&minus;33.0</td><td class="num">50:50</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+            <tr class="row-baseline"><td>5</td><td class="num">&minus;33.0</td><td class="num">65:35</td><td class="status-done">Validated baseline &#10003;</td></tr>
+            <tr><td>6</td><td class="num">&minus;33.0</td><td class="num">80:20</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+            <tr><td>7</td><td class="num">&minus;28.0</td><td class="num">50:50</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+            <tr><td>8</td><td class="num">&minus;28.0</td><td class="num">65:35</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+            <tr><td>9</td><td class="num">&minus;28.0</td><td class="num">80:20</td><td class="status-plan">Planned &mdash; final semester</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note-box warn"><h3>Ongoing work &mdash; honest status</h3><p>Only Case 5 (the baseline) has been executed and validated. The eight remaining cases, the knock-constrained operating-window maps and the comparative radical diagnostics are scheduled for January&ndash;May 2027. No efficiency, emission or knock improvements are claimed for unfinished cases.</p></div>
+        <h2><span class="no">08</span> Scope &amp; limitations</h2>
+        <div class="note-box"><h3>What this study is &mdash; and is not</h3><p>RANS closed-cycle sector simulation with single-component PRF surrogates, a uniform premixed charge at intake-valve closing and isothermal walls. Validation is against <strong>published experimental data</strong>, not new engine experiments. Predicted emissions are in-cylinder/EVO estimates with the benchmark EGR correction, useful for trend screening rather than certification.</p></div>
+        <h2><span class="no">09</span> Figure gallery</h2>
+        <div class="gallery">
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Combustion-chamber geometry"><img src="../assets/images/rcci-engine-geometry.png" alt="Axisymmetric piston-bowl and combustion-chamber profile of the Caterpillar 3401E" loading="lazy" data-fallback></button><figcaption><b>Geometry.</b> Axisymmetric combustion-chamber profile used to build the sector model.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Sector mesh"><img src="../assets/images/rcci-sector-mesh.png" alt="Body-fitted 60-degree periodic sector mesh" loading="lazy" data-fallback></button><figcaption><b>Sector mesh.</b> SMG Topology 1 grid with bowl, squish and crevice blocks.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Pressure validation"><img src="../assets/images/rcci-pressure-validation.png" alt="Pressure and heat-release validation against published benchmark" loading="lazy" data-fallback></button><figcaption><b>Validation.</b> Predicted vs published experimental pressure and AHRR.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Pressure rise rate"><img src="../assets/images/rcci-pprr-history.png" alt="Crank-angle pressure rise rate benchmarked against the 10 bar per degree limit" loading="lazy" data-fallback></button><figcaption><b>PPRR.</b> Instantaneous pressure-rise rate vs the 10 bar/&deg;CA structural limit.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: Temperature field"><img src="../assets/images/rcci-temperature-contour.png" alt="Temperature field evolution at five crank angles" loading="lazy" data-fallback></button><figcaption><b>Temperature.</b> Staged ignition and outward front propagation.</figcaption></figure>
+          <figure class="shot"><button class="shot-btn" type="button" aria-label="Enlarge figure: OH field"><img src="../assets/images/rcci-oh-contour.png" alt="Hydroxyl radical field evolution at five crank angles" loading="lazy" data-fallback></button><figcaption><b>OH.</b> High-temperature reaction-zone mapping.</figcaption></figure>
+        </div>
+      </article>
+      <nav class="project-pager" aria-label="More projects">
+        <a class="pager-link next" href="channel-flow.html"><span class="k">Next project <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span><span class="v">2D Channel Flow &amp; Conjugate Heat Transfer</span></a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span data-year>2026</span> Biprajit Paul · Mechanical Engineer, Agartala</span>
+      <nav class="footer-links" aria-label="Footer"><a href="../index.html#projects">All projects</a><a href="../assets/documents/resume.pdf" download target="_blank">Resume</a><a href="https://linkedin.com/in/biprajit-paul" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:biprajitpaul5555@gmail.com">Email</a></nav>
+    </div>
+  </footer>
+  <button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lb-btn lb-close" aria-label="Close image viewer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="lb-btn lb-prev" aria-label="Previous image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <img src="" alt=""><p class="lightbox-caption"></p><span class="lightbox-count"></span>
+    <button class="lb-btn lb-next" aria-label="Next image"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <script src="../script.js"></script>
+</body>
+</html>
